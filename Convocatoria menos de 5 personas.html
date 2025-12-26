@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Convocatoria CCL - Espacios BIA</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const ConvocatoriaGenerator = () => {
+          const [formData, setFormData] = useState({
+            empresa: 'SOCIEDAD ESPACIOS BIA S.A.S.',
+            nit: '901832773 – 3',
+            ciudad: 'Santiago de Cali',
+            fechaConvocatoria: '',
+            fechaPostulaciones: '',
+            fechaVotacionInicio: '',
+            fechaVotacionFin: '',
+            fechaPublicacionResultados: '',
+            fechaLimitePostulacion: '',
+            fechaEnvioListaCandidatos: ''
+          });
+
+          const [textoGenerado, setTextoGenerado] = useState('');
+          const [mostrarTexto, setMostrarTexto] = useState(false);
+
+          const handleChange = (e) => {
+            setFormData({
+              ...formData,
+              [e.target.name]: e.target.value
+            });
+          };
+
+          const generarTexto = () => {
+            const texto = `CONVOCATORIA PÚBLICA - ELECCIÓN DE REPRESENTANTE DE LOS TRABAJADORES ANTE EL COMITÉ DE CONVIVENCIA LABORAL
+
+${formData.ciudad}, ${formData.fechaConvocatoria}
+
+En cumplimiento de lo establecido en la Ley 1010 de 2006, la Ley 2466 de 2025 y la Resolución 3461 de 2025 del Ministerio del Trabajo, ${formData.empresa}, identificada con NIT ${formData.nit} convoca a todos sus trabajadores a participar en el proceso democrático de elección del representante de los trabajadores ante el Comité de Convivencia Laboral.
+
+SOBRE EL COMITÉ DE CONVIVENCIA LABORAL
+
+El Comité de Convivencia Laboral es un órgano preventivo, orientador y conciliador, encargado de promover ambientes laborales respetuosos, libres de acoso laboral, discriminación y violencia basada en género. No determina la existencia de acoso ni impone sanciones, sino que facilita espacios de diálogo, conciliación y construcción de relaciones laborales armónicas.
+
+NATURALEZA DEL PROCESO ELECTORAL
+
+La elección se realizará mediante votación secreta que represente la expresión libre, espontánea y auténtica de todos los trabajadores, seguida de escrutinio público, conforme a los principios de transparencia, imparcialidad y participación democrática.
+
+PERÍODO DE VIGENCIA
+
+El representante elegido ejercerá sus funciones por un período de dos (2) años, contados a partir de la fecha de comunicación oficial de los resultados.
+
+CRONOGRAMA ELECTORAL
+
+• Postulaciones: ${formData.fechaPostulaciones}
+• Período de votación: ${formData.fechaVotacionInicio} hasta el ${formData.fechaVotacionFin}
+• Publicación de resultados: ${formData.fechaPublicacionResultados} (vía correo electrónico institucional)
+
+REPRESENTANTE A ELEGIR
+
+Conforme a la Resolución 3461 de 2025, las empresas con menos de cinco (5) trabajadores deberán conformar su Comité de Convivencia Laboral con:
+
+• Un (1) representante de los trabajadores (sin suplente)
+• Un (1) representante del empleador (sin suplente)
+
+Total: Comité conformado por dos (2) integrantes
+
+Nota: El empleador designará directamente su representante, mientras que los trabajadores elegirán el suyo mediante el presente proceso democrático.
+
+REQUISITOS PARA POSTULARSE
+
+Los trabajadores interesados en postularse como candidatos deberán cumplir obligatoriamente con los siguientes requisitos:
+
+1. Ser trabajador activo de ${formData.empresa} con vínculo laboral vigente.
+2. No haber formulado quejas de acoso laboral en el año anterior a la fecha de conformación del Comité.
+3. No haber sido víctima de acoso laboral en el año anterior a la fecha de conformación del Comité.
+4. Contar con disponibilidad de tiempo durante la jornada laboral para asistir a reuniones ordinarias mensuales y extraordinarias cuando sea necesario.
+5. Poseer competencias actitudinales y comportamentales tales como: respeto, imparcialidad, tolerancia, serenidad, confidencialidad, ética, comunicación asertiva, liderazgo y habilidades para la resolución de conflictos.
+6. Comprometerse a guardar absoluta confidencialidad sobre la información sensible conocida en ejercicio de las funciones del Comité, protegiendo la identidad, intimidad y datos personales de denunciantes, denunciados y testigos.
+7. Comprometerse a actuar con enfoque de género, respeto por la diversidad, no discriminación y protección de derechos humanos en todas las actuaciones del Comité.
+
+PROCEDIMIENTO DE POSTULACIÓN
+
+Los trabajadores interesados deberán diligenciar el presente formulario en línea hasta el ${formData.fechaLimitePostulacion}, manifestando expresamente su voluntad de postularse y confirmando que cumplen con la totalidad de los requisitos establecidos.
+
+MODALIDAD DE VOTACIÓN
+
+La votación se realizará de forma electrónica mediante formulario en línea, garantizando:
+
+• Secreto del voto
+• Participación de todos los trabajadores
+• Transparencia en el escrutinio
+• Trazabilidad del proceso
+
+CRITERIO DE DESIGNACIÓN
+
+El candidato que obtenga el mayor número de votos será designado como representante de los trabajadores ante el Comité de Convivencia Laboral.
+
+En caso de empate, se aplicarán criterios de desempate que serán informados oportunamente.
+
+PUBLICACIÓN DE RESULTADOS
+
+Los resultados del escrutinio serán publicados mediante correo electrónico institucional el día ${formData.fechaPublicacionResultados}, garantizando la transparencia del proceso y el derecho de todos los trabajadores a conocer el resultado de la elección.
+
+COMUNICACIÓN OFICIAL
+
+La designación formal del representante electo se realizará mediante comunicación escrita emitida por la Gerencia de ${formData.empresa}, dando inicio oficial al período de funciones del Comité de Convivencia Laboral.
+
+IMPORTANCIA DE LA PARTICIPACIÓN
+
+Su participación en este proceso democrático es fundamental para fortalecer la convivencia laboral, prevenir situaciones de acoso, discriminación y violencia, y contribuir a la construcción de un ambiente de trabajo digno, respetuoso e inclusivo.
+
+Invitamos a todos los trabajadores a ejercer su derecho al voto y, a quienes cumplan con los requisitos y tengan vocación de servicio, a postularse como candidatos para representar a sus compañeros ante el Comité de Convivencia Laboral.
+
+
+PREGUNTAS DEL FORMULARIO - POSTULACIÓN
+
+Pregunta 1: Información del trabajador* (Obligatoria)
+
+Nombre completo:
+Número de cédula de ciudadanía:
+Correo electrónico institucional:
+Cargo:
+Fecha de ingreso a la empresa:
+
+Pregunta 2: Postulación como candidato* (Obligatoria)
+
+¿Desea postularse como candidato para representar a los trabajadores ante el Comité de Convivencia Laboral?
+
+Opciones:
+• ☐ Sí, deseo postularme como candidato
+• ☐ No deseo postularme, solo deseo votar
+
+Pregunta 3: Declaración de cumplimiento de requisitos* (Obligatoria - Solo visible si seleccionó "Sí" en pregunta anterior)
+
+Declaro bajo la gravedad del juramento que cumplo con todos los requisitos establecidos en la Resolución 3461 de 2025 para integrar el Comité de Convivencia Laboral, específicamente:
+
+• ✓ Soy trabajador activo de ${formData.empresa}
+• ✓ NO he formulado quejas de acoso laboral en el último año
+• ✓ NO he sido víctima de acoso laboral en el último año
+• ✓ Cuento con disponibilidad para asistir a reuniones del Comité
+• ✓ Me comprometo a actuar con confidencialidad, imparcialidad y enfoque de género
+• ✓ Poseo habilidades de comunicación, mediación y resolución de conflictos
+
+Opciones:
+• ☐ Sí, confirmo que cumplo con todos los requisitos
+• ☐ No puedo confirmar el cumplimiento de todos los requisitos
+
+Pregunta 4: Motivación para postularse (Opcional - Solo visible si seleccionó "Sí" en pregunta 2)
+
+Describa brevemente sus motivaciones para integrar el Comité de Convivencia Laboral y cómo considera que puede aportar a la promoción de un ambiente laboral respetuoso y libre de acoso:
+
+[Campo de texto abierto - Máximo 500 caracteres]
+
+Pregunta 5: Compromiso con los principios del Comité* (Obligatoria - Solo visible si seleccionó "Sí" en pregunta 2)
+
+¿Se compromete a actuar bajo los principios de confidencialidad, imparcialidad, respeto, enfoque de género, no discriminación, no revictimización y debido proceso en todas las actuaciones del Comité de Convivencia Laboral?
+
+Opciones:
+• ☐ Sí, me comprometo plenamente
+• ☐ No puedo comprometerme
+
+Pregunta 6: Disponibilidad horaria* (Obligatoria - Solo visible si seleccionó "Sí" en pregunta 2)
+
+¿Confirma que cuenta con disponibilidad durante la jornada laboral para asistir a reuniones ordinarias mensuales y extraordinarias del Comité de Convivencia Laboral?
+
+Opciones:
+• ☐ Sí, confirmo mi disponibilidad
+• ☐ No cuento con disponibilidad
+
+Pregunta 7: Consentimiento de uso de datos* (Obligatoria)
+
+Autorizo a ${formData.empresa} para que mis datos personales sean utilizados exclusivamente para los fines del proceso de elección del Comité de Convivencia Laboral, conforme a la Ley 1581 de 2012 de protección de datos personales.
+
+Opciones:
+• ☐ Autorizo el uso de mis datos
+• ☐ No autorizo
+
+MENSAJE FINAL DEL FORMULARIO - POSTULACIÓN:
+
+Gracias por su participación en este proceso democrático. Su compromiso con la construcción de un ambiente laboral digno, respetuoso y libre de violencia es fundamental para el bienestar de todos los trabajadores de ${formData.empresa}.
+
+Si se postuló como candidato, recibirá confirmación de su postulación vía correo electrónico institucional dentro de las 48 horas siguientes. Todos los trabajadores recibirán la lista de candidatos y el enlace de votación el ${formData.fechaEnvioListaCandidatos}.
+
+Para cualquier consulta sobre el proceso electoral, puede contactar a la Gerencia o al área responsable de talento humano.`;
+
+            setTextoGenerado(texto);
+            setMostrarTexto(true);
+          };
+
+          const copiarTexto = () => {
+            navigator.clipboard.writeText(textoGenerado);
+            alert('✅ Texto copiado al portapapeles. Ahora puedes pegarlo en Word con Ctrl+V');
+          };
+
+          const descargarTxt = () => {
+            const blob = new Blob([textoGenerado], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Convocatoria_Comite_Convivencia.txt';
+            a.click();
+          };
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+              <div className="max-w-5xl mx-auto">
+                <div className="bg-white rounded-lg shadow-xl p-8 mb-6">
+                  <div className="flex items-center gap-3 mb-6">
+                    <svg className="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h1 className="text-3xl font-bold text-gray-800">
+                      Generador de Convocatoria CCL
+                    </h1>
+                  </div>
+                  
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                    <p className="text-sm text-blue-800">
+                      <strong>📋 Versión:</strong> Para empresas con menos de 5 trabajadores (un solo representante)
+                    </p>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Nombre de la Empresa
+                      </label>
+                      <input
+                        type="text"
+                        name="empresa"
+                        value={formData.empresa}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        NIT
+                      </label>
+                      <input
+                        type="text"
+                        name="nit"
+                        value={formData.nit}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Ciudad
+                      </label>
+                      <input
+                        type="text"
+                        name="ciudad"
+                        value={formData.ciudad}
+                        onChange={handleChange}
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Fecha de la Convocatoria
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaConvocatoria"
+                        value={formData.fechaConvocatoria}
+                        onChange={handleChange}
+                        placeholder="Ej: 15 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Período de Postulaciones
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaPostulaciones"
+                        value={formData.fechaPostulaciones}
+                        onChange={handleChange}
+                        placeholder="Ej: Del 20 al 25 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Fecha Límite Postulación
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaLimitePostulacion"
+                        value={formData.fechaLimitePostulacion}
+                        onChange={handleChange}
+                        placeholder="Ej: 25 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Inicio Período de Votación
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaVotacionInicio"
+                        value={formData.fechaVotacionInicio}
+                        onChange={handleChange}
+                        placeholder="Ej: 27 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Fin Período de Votación
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaVotacionFin"
+                        value={formData.fechaVotacionFin}
+                        onChange={handleChange}
+                        placeholder="Ej: 30 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Publicación de Resultados
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaPublicacionResultados"
+                        value={formData.fechaPublicacionResultados}
+                        onChange={handleChange}
+                        placeholder="Ej: 31 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Envío Lista de Candidatos
+                      </label>
+                      <input
+                        type="text"
+                        name="fechaEnvioListaCandidatos"
+                        value={formData.fechaEnvioListaCandidatos}
+                        onChange={handleChange}
+                        placeholder="Ej: 26 de enero de 2025"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={generarTexto}
+                    className="w-full mt-8 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Generar Documento
+                  </button>
+                </div>
+
+                {mostrarTexto && (
+                  <div className="bg-white rounded-lg shadow-xl p-8">
+                    <h2 className="text-2xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                      <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Documento Generado
+                    </h2>
+                    
+                    <div className="flex gap-4 mb-6">
+                      <button
+                        onClick={copiarTexto}
+                        className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+                      >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Copiar para Word
+                      </button>
+                      
+                      <button
+                        onClick={descargarTxt}
+                        className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+                      >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Descargar TXT
+                      </button>
+                    </div>
+
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 max-h-96 overflow-y-auto">
+                      <pre className="whitespace-pre-wrap text-sm text-gray-800 font-mono">
+                        {textoGenerado}
+                      </pre>
+                    </div>
+
+                    <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-sm text-blue-800">
+                        <strong>✅ Instrucciones:</strong> Presiona "Copiar para Word" y luego pega en Word con <strong>Ctrl+V</strong>. El texto se pegará sin espacios irregulares ni problemas de formato.
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        ReactDOM.render(<ConvocatoriaGenerator />, document.getElementById('root'));
+    </script>
+</body>
+</html>
